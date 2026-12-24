@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "contractSha256": "00c98e36f669c6c4f16f7ffd9073130ae9798543b3d0759d7c1937f443e6e236",
+  "fixtures": [
+    {
+      "id": "v2.0",
+      "sdkVersion": "0.2.0",
+      "sdkCommit": "e01a66ef9a602d47a6816ca70012a57606c617a1",
+      "abiMajor": 2,
+      "abiMinor": 0,
+      "dll": "fixtures/v2.0/simoder_compat_v20.dll",
+      "dllSha256": "3f28320b77ba2cb81a1d42705bf818dfa95082f900375e841ef7420a4c86a9fb",
+      "dllBytes": 8704,
+      "exports": [
+        "SimoderModule_QueryV2",
+        "SimoderModule_PrepareV2",
+        "SimoderModule_AdmitV2",
+        "SimoderModule_QuiesceV2",
+        "SimoderModule_DrainV2"
+      ],
+      "hasQueryV2Ex": false,
+      "expectedStatus": "accepted",
+      "hostBaseline": true
+    },
+    {
+      "id": "v2.1",
+      "sdkVersion": "0.2.0",
+      "sdkCommit": "86dc5aa8a3d613e24c1fc0a9acfae4a62810c140",
+      "abiMajor": 2,
+      "abiMinor": 1,
+      "dll": "fixtures/v2.1/simoder_compat_v21.dll",
+      "dllSha256": "5b795f4c23267f76f290441c3034034081327f2fe30ed3869d4d0ec42ddce99c",
+      "dllBytes": 8704,
+      "exports": [
+        "SimoderModule_QueryV2",
+        "SimoderModule_PrepareV2",
+        "SimoderModule_AdmitV2",
+        "SimoderModule_QuiesceV2",
+        "SimoderModule_DrainV2",
+        "SimoderModule_QueryV2Ex"
+      ],
+      "hasQueryV2Ex": true,
+      "expectedStatus": "accepted",
+      "hostBaseline": true
+    }
+  ]
+}

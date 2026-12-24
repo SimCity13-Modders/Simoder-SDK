@@ -1,0 +1,10 @@
+[package]
+name = "simoder-abi"
+description = "Declaration-only Rust bindings for the Simoder native module ABI v2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+# The crate is a declaration surface; consumers provide the cdylib.
+crate-type = ["rlib"]

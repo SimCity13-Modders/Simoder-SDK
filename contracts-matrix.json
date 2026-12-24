@@ -1,15 +1,19 @@
 {
   "schemaVersion": 1,
-  "sdkVersion": "0.2.0",
+  "sdkVersion": "0.4.0",
   "pinnedSources": {
     "simoder": {
       "repository": "SimCity13-Modders/Simoder",
-      "branch": "u4-u5-development",
+      "branch": "alpha-v0.4.0",
+      "revision": "1e89185c3338c9cc0c748e4a7085242506fe890a",
+      "version": "0.4.0",
       "nativeContractSha256": "00c98e36f669c6c4f16f7ffd9073130ae9798543b3d0759d7c1937f443e6e236"
     },
     "simoderBase": {
       "repository": "SimCity13-Modders/Simoder-Base",
-      "version": "0.2.0-alpha",
+      "branch": "alpha-v0.4.0",
+      "revision": "fe4c1bd4e522c960b9594009e7d5c7eb2c454ef8",
+      "version": "0.4.0",
       "catalogueContract": 2
     }
   },
@@ -60,7 +64,7 @@
       "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "simoder.props.getFloat",
+      "id": "simoder.props",
       "domain": "luau",
       "profile": "simoder-luau-v1",
       "version": "1.0.0",
@@ -69,7 +73,52 @@
       "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "simoder.props.setFloat",
+      "id": "simoder.props.get",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.set",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.clear",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.apply",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.inspect",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.instances",
       "domain": "luau",
       "profile": "simoder-luau-v1",
       "version": "1.0.0",
@@ -87,202 +136,1876 @@
       "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "base.permissions.query",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.values.validate",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.values.wire",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.request",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.run",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.snapshot",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.subscribe",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "base.descriptors",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "BaseTask.poll",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "BaseTask.cancel",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "BaseTask.onCompleted",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "BaseTask.onFailed",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "BaseTask.await",
-      "domain": "base-luau",
-      "profile": "base-luau-alpha-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
-      "status": "supported",
-      "declaration": "Luau/base.d.luau"
-    },
-    {
-      "id": "SimoderModule_QueryV2",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getFloat",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
       "status": "supported",
-      "declaration": "Native/native.h"
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SimoderModule_PrepareV2",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getInt32",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
       "status": "supported",
-      "declaration": "Native/native.h"
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SimoderModule_AdmitV2",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getUInt32",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
       "status": "supported",
-      "declaration": "Native/native.h"
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SimoderModule_QuiesceV2",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getBool",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
       "status": "supported",
-      "declaration": "Native/native.h"
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SimoderModule_DrainV2",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getString",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
       "status": "supported",
-      "declaration": "Native/native.h"
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SdHostApiV2.lifecycle",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getKey",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
       "status": "supported",
-      "declaration": "Native/native.h"
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SdHostApiV2.dispatch",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getVector2",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
-      "status": "unavailable",
-      "declaration": "Native/native.h"
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SdHostApiV2.credentials",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getVector3",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
-      "status": "unavailable",
-      "declaration": "Native/native.h"
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
     },
     {
-      "id": "SdHostApiV2.semantic",
-      "domain": "native-abi",
-      "profile": "native-abi-v2",
-      "version": "2.0.0",
+      "id": "simoder.props.getVector4",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
       "owner": "Simoder",
-      "status": "unavailable",
-      "declaration": "Native/native.h"
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.getColorRgb",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.getColorRgba",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setFloat",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setInt32",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setUInt32",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setBool",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setString",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setKey",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setVector2",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setVector3",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setVector4",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setColorRgb",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.props.setColorRgba",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.version",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.resolve",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.describeTgi",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.describeProperty",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.list",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.buildings",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.resources",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.props",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.deposits",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.types",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.symbols.schema4",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.settings",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.settings.version",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.settings.get",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.settings.set",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.settings.patch",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.settings.reset",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.version",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.status",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.packs",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.programs",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.inspect",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.errors",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.select",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.reload",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.renderer.refresh",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.uiActions",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.uiActions.version",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.uiActions.set",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.uiActions.get",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.events",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.events.register",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.events.subscribe",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.events.unsubscribe",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.events.emit",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.interfaces",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.interfaces.register",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.interfaces.has",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.interfaces.get",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "simoder.proxy",
+      "domain": "luau",
+      "profile": "simoder-luau-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/simoder.d.luau"
+    },
+    {
+      "id": "api.assets",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.assets.image",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.assets.toon",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.keybinds",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.keybinds.register",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.uiActions",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.uiActions.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.uiActions.set",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.uiActions.get",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.events",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.subscribe",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.unsubscribe",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.registerRegionEnvironment",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.activateRegionEnvironment",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.clearRegionEnvironment",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.engine.getRegionEnvironment",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.install",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.pre",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.post",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.override",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.PreHook",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.PostHook",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.OverrideFunction",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.remove",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.list",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.inspect",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.targets",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.describe",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.isReady",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.read",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.write",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.ensure",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.getReturn",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.setReturn",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.GetReturn",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.getArg",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.setArg",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.GetArg",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.SetArg",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.block",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.Block",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.next",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.Next",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.getFunction",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.hooks.GetFunction",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.time",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.time.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.time.unixSeconds",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.time.monotonicSeconds",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.status",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.packs",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.programs",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.inspect",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.errors",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.select",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.reload",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.renderer.refresh",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.settings",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.settings.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.settings.get",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.settings.set",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.settings.patch",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.settings.reset",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.capabilities",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.get",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.inspect",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.instances",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.set",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.clear",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.apply",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.clearFloat",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getFloat",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getInt32",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getUInt32",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getBool",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getString",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getKey",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getVector2",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getVector3",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getVector4",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getColorRgb",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.getColorRgba",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setFloat",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setInt32",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setUInt32",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setBool",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setString",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setKey",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setVector2",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setVector3",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setVector4",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setColorRgb",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.props.setColorRgba",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.version",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.resolve",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.describeTgi",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.describeProperty",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.list",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.buildings",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.resources",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.props",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.deposits",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.types",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.symbols.schema4",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.kit",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.register",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.update",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.remove",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.observeViews",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.listConflicts",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.ui.listGameLayouts",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.export",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.isAvailable",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.isInstalled",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.isEnabled",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.get",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.whenAvailable",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.interfaces.onModRevoked",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.session",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.supportsFrame",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.open",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.close",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.invokeDevUi",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.isOpen",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.windows.wasOpenBeforeReload",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.devTools",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.devTools.register",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.devTools.unregister",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.i18n",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.i18n.t",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.i18n.locale",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
+    },
+    {
+      "id": "api.i18n.onLocaleChanged",
+      "domain": "base-luau",
+      "profile": "api-luau-alpha-v1",
+      "version": "0.4.0-alpha",
+      "owner": "Simoder-Base",
+      "status": "supported",
+      "declaration": "Luau/api.d.luau"
     },
     {
       "id": "js.simoder.apiVersion",
@@ -330,7 +2053,7 @@
       "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.simoder.props.getFloat",
+      "id": "js.simoder.assets",
       "domain": "js-ts",
       "profile": "js-ts-beta-v1",
       "version": "1.0.0",
@@ -339,7 +2062,592 @@
       "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.simoder.props.setFloat",
+      "id": "js.simoder.assets.image",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.assets.toon",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.delayedCalls",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.delayedCalls.add",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.delayedCalls.remove",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.engine",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.engine.version",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.engine.events",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.engine.subscribe",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.engine.unsubscribe",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.events",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.events.register",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.events.subscribe",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.events.unsubscribe",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.events.emit",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.interfaces",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.interfaces.register",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.interfaces.has",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.interfaces.get",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.proxy",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.version",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.targets",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.describe",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.isReady",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.pre",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.post",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.override",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.PreHook",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.PostHook",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.OverrideFunction",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.remove",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.list",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.inspect",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.getReturn",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.setReturn",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.GetReturn",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.getArg",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.setArg",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.GetArg",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.SetArg",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.block",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.Block",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.next",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.Next",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.getFunction",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.hooks.GetFunction",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.version",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.resolve",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.describeTgi",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.describeProperty",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.list",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.buildings",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.resources",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.props",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.deposits",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.types",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.symbols.schema4",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.get",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.set",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.clear",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.apply",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.inspect",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.instances",
       "domain": "js-ts",
       "profile": "js-ts-beta-v1",
       "version": "1.0.0",
@@ -357,121 +2665,823 @@
       "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.permissions.query",
+      "id": "js.simoder.props.getFloat",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.values.validate",
+      "id": "js.simoder.props.getInt32",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.values.wire",
+      "id": "js.simoder.props.getUInt32",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.request",
+      "id": "js.simoder.props.getBool",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.run",
+      "id": "js.simoder.props.getString",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.snapshot",
+      "id": "js.simoder.props.getKey",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.subscribe",
+      "id": "js.simoder.props.getVector2",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.base.descriptors",
+      "id": "js.simoder.props.getVector3",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.BaseTask.poll",
+      "id": "js.simoder.props.getVector4",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.BaseTask.cancel",
+      "id": "js.simoder.props.getColorRgb",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.BaseTask.onCompleted",
+      "id": "js.simoder.props.getColorRgba",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.BaseTask.onFailed",
+      "id": "js.simoder.props.setFloat",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
     },
     {
-      "id": "js.BaseTask.await",
+      "id": "js.simoder.props.setInt32",
       "domain": "js-ts",
-      "profile": "base-ts-beta-v1",
-      "version": "0.2.0-alpha",
-      "owner": "Simoder-Base",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
       "status": "supported",
-      "declaration": "TypeScript/base.d.ts"
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setUInt32",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setBool",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setString",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setKey",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setVector2",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setVector3",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setVector4",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setColorRgb",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.props.setColorRgba",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.settings",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.settings.version",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.settings.get",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.settings.set",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.settings.patch",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.settings.reset",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.version",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.status",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.packs",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.programs",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.inspect",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.errors",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.select",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.reload",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.renderer.refresh",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.uiActions",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.uiActions.version",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.uiActions.set",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "js.simoder.uiActions.get",
+      "domain": "js-ts",
+      "profile": "js-ts-beta-v1",
+      "version": "1.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "TypeScript/simoder.d.ts"
+    },
+    {
+      "id": "SimoderModule_QueryV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SimoderModule_PrepareV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SimoderModule_AdmitV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SimoderModule_QuiesceV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SimoderModule_DrainV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SimoderModule_QueryV2Ex",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.1.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native_ex.h"
+    },
+    {
+      "id": "SimoderModule_SetHostExtV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SimoderModule_SetObservationApiV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SimoderModule_SetSettingsApiV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SimoderModule_SetToolApiV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SimoderModule_SetRendererApiV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SimoderModule_SetUiActionsApiV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdRendererApiV1.request",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdUiActionsApiV1.set",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdUiActionsApiV1.get",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdSettingsApiV2.get_settings",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdSettingsApiV2.set_settings",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdSettingsApiV2.patch_settings",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SdSettingsApiV2.reset_settings",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/host_ext.h"
+    },
+    {
+      "id": "SimoderModule_SetHostHooksV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/hooks.h"
+    },
+    {
+      "id": "SdHostApiV2.lifecycle",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SdHostApiV2.semantic",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SdHostApiV2.dispatch",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "unavailable",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SdHostApiV2.credentials",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "unavailable",
+      "declaration": "Native/native.h"
+    },
+    {
+      "id": "SimoderModule_SetDiagnosticSeamsV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1.set_layer_overrides",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1.clear_layer_overrides",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1.layer_overrides",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1.install_render_capture",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1.uninstall_render_capture",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdDiagnosticSeamsV1.render_capture",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdRenderCaptureSinkV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdRenderCaptureControlV1",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdRenderCaptureControlV1.read_surface",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdRenderCaptureControlV1.read_texture",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdRenderCaptureControlV1.release_surface",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdRenderCaptureControlV1.release_texture",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/diagnostic_seams.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.eval_ui_js",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.log_message",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.list_mod_tools",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.invoke_mod_tool",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.set_mod_enabled",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.runtime_snapshot",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.install_debug_tool_overlay",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.game_operation",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdSemanticHostApiV2.scoped_game_operation",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
+    },
+    {
+      "id": "SdGameOperationPermit",
+      "domain": "native-abi",
+      "profile": "native-abi-v2",
+      "version": "2.0.0",
+      "owner": "Simoder",
+      "status": "supported",
+      "declaration": "Native/semantic_host.h"
     }
   ]
 }

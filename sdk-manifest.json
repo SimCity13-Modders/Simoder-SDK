@@ -1,14 +1,30 @@
 {
-  "version": "0.2.0",
-  "upstream_repository": "Simoder-DevTools",
-  "upstream_revision": "d1128dc40336ecd7371d15305411ab73fdae20db",
+  "version": "0.4.0",
+  "upstream_repository": "SimCity13-Modders/Simoder",
+  "upstream_branch": "alpha-v0.4.0",
+  "upstream_revision": "1e89185c3338c9cc0c748e4a7085242506fe890a",
   "files": {
-    "Luau/simoder.d.luau": "e7f70b6374ef053bf0702a697de7272cb62ecbefebc6fb8e6d972e9cf24e6194",
-    "Luau/README.md": "1137f91d377fb94efa40bfd9675ed8f51f0f9f85df4bfb45ebd94fa78cdb05ec",
-    "TypeScript/simoder.d.ts": "bb8af16a3896ac2af00062022116fd50203e7cc38e15d8d404bc39c58113502b",
+    "Luau/simoder.d.luau": "b693ef2c26b5a054d65cd698b46c3672b30d403a6705f7737f55b040ed574bc7",
+    "Luau/api.d.luau": "7b5369843be0af22ac7732731b07c0d2a8a87a22d0074d89a8a0c827e7c0a469",
+    "Luau/README.md": "f4addc54c4809976c60aca9757ac16db606736c1c1bd806c75fd0058ab640572",
+    "Luau/BASE_API.md": "5f6f4a587f4b5c93c64cd6d20c934439760d9302eb85f521ad26aab45e9c95d6",
+    "TypeScript/simoder.d.ts": "5292ec03541eef9cadd53bb942b6686ee205ffd45ee3876f02ee8869284fe282",
+    "crates/simoder-abi/Cargo.toml": "0ec3f45aae19516e6aa7d6cd9c38903fc9ed3b9113c010e7d3463c774caff31d",
+    "crates/simoder-abi/README.md": "b8da5735f317c24ca919d25787fb51bc5a3687990d3ea9a7cb332e15f056a53e",
+    "crates/simoder-abi/src/lib.rs": "c35cc86913586db5a8cd0ddfb6d95e337656ae18163c5a06c78737407ec821ff",
+    "crates/simoder-abi/src/types.rs": "b88c04ef58b01e32825dc80769ba8ff9de990d210b3e36bae0f458557acfefc3",
+    "crates/simoder-abi/src/host_ext.rs": "1ab3538bbc2213f3c576ef4381817f4860f65e133f3812812dff821431f94a6f",
+    "crates/simoder-abi/src/hooks.rs": "366b54e5862f767493239b81d3f3afb9380a878a1202ce6adae1adf211c73b80",
+    "crates/simoder-abi/src/semantic_host.rs": "e7b79900b76ff96bd34bfa5705ac4f27ba41c5384c44eebe6d6073e2d4e717d8",
     "LICENSE": "e684202b11a19da5683a57db3c3cc61592fa43a2773ac35ef15ef81a62ec7ff9",
+    "CONTRACTS.md": "242947af2eaaf84ccc8c7f11cfb4c6946ddd4f5149d32091191e833273f73169",
+    "contracts-matrix.json": "6dffbe9c2c0bea0970f220f8b4268201664399c05acc4a72905201632129ac55",
+    "README.md": "ff88a2a0ee1c92f6f8c5adf4e5fb71dba742bbf75d5438fdbca0763abd16cec4",
     "Native/abi_v1.h": "8571d414bf6e13f23a30ca0db6ab5a2e64ba54e968e16a03c06ad3caaaed284c",
-    "Native/native.h": "edf346b806ce7d07fde5ea33984a15645f011f37199e1647bf27bdc8ce71fd8d",
+    "Native/native.h": "e25b094336e0d3755fec1972611db1a8687cb02c12ae4fa59f1edfebae4d44fc",
+    "Native/native_ex.h": "61a8395f0e5033804cf45b129bce458fd6b8390f4b61efe1c885a6cd088e429a",
+    "Native/host_ext.h": "14b1d4767e698fca275052b1c1964c60e6edd845388f903db77af1b88f2b0151",
+    "Native/hooks.h": "4c1cda58fbe945c7aceef2c75e640005bec01d116b348803d1215d9ac747c125",
     "Native/schema.json": "e4e0bef7d1af92552b1e0d2447e20608565af2389c035e1a3b0c2365199dff10",
     "Native/generate.py": "757201b20dd257628aa3d2233ea2668f91cc626e24c69e2705da0f18f455ca3c",
     "Native/joint-contract.md": "4406d91435b0d49840536b407981568c892030170559981af0ae7996b3021301",
@@ -16,27 +32,42 @@
     "Native/value-contract.md": "5e109cf7e45317e3c9386c2bf8f368235b01d4051643339192ff1ad06518f169",
     "Native/conformance.md": "a24d3070f92208485eaa2850c45518c395c285a0a6fcb7e22c8beeac1651540c",
     "Native/identity.json": "93b3ac8f71d18fff27b95626e36af6884fa46eb99c9929491d8be1370900a27e",
-    "Native/README.md": "357ec45dcbd0e1914e0f44af073d77a0c9e42596f70fb22d2ddf0727103e2a5c",
+    "Native/README.md": "9c9329c3d6ae10585d742bf3ec68514e31cfb8e6fcc54ef590f51824dff45635",
+    "Native/native-compat.json": "bb8fda5d6b088f742a11c4bb5e1bc4398687ffbe8c8ff01303fd322bdf221f2b",
+    "Native/compatibility.md": "4d511e67e11bfe74d79a00b96aac695cdc6811f1f1eb1674e296fe8cfed32916",
     "Native/baseline-schema.json": "bca39f09b5322ca4613639ce262e79db1fa6865c38c4a8549e4496cb3422bdeb",
-    "Luau/base.d.luau": "6e85c9c85044cebf41f718ddb1fd6549e8399c1bb48145e59ccba058aa52c114",
-    "Luau/BASE_API.md": "7c88a390385e17413a1229e4f2c6febefa48d0c065d96ac43804b51a6e4cf4fb",
-    "TypeScript/base.d.ts": "4fe3ed4df4c990c9c89b72e0632cf57deb38e5614c82215053e0233fff7f088d"
+    "Native/diagnostic_seams.h": "bd4131e5698690d817302f6c4b8eff073451902ffedbf2a897bb3259281c1294",
+    "Native/semantic_host.h": "7494fccc609fda5119a2aa03ac7966684652c58f0bcfda7980a669a46246125b"
   },
   "native_contract": "00c98e36f669c6c4f16f7ffd9073130ae9798543b3d0759d7c1937f443e6e236",
   "profiles": {
-    "base-luau-alpha-v1": {
+    "simoder-luau-v1": {
       "language": "luau",
-      "declaration": "Luau/base.d.luau",
-      "guide": "Luau/BASE_API.md",
-      "availability": "native-bound-host",
+      "declaration": "Luau/simoder.d.luau",
+      "guide": "Luau/README.md",
+      "availability": "standalone-script-vm",
       "compatibility": "alpha"
     },
-    "base-ts-beta-v1": {
+    "js-ts-beta-v1": {
       "language": "typescript",
-      "declaration": "TypeScript/base.d.ts",
-      "guide": "Luau/BASE_API.md",
-      "availability": "native-bound-host",
+      "declaration": "TypeScript/simoder.d.ts",
+      "guide": "README.md",
+      "availability": "standalone-script-vm",
       "compatibility": "beta"
+    },
+    "api-luau-alpha-v1": {
+      "language": "luau",
+      "declaration": "Luau/api.d.luau",
+      "guide": "Luau/BASE_API.md",
+      "availability": "host-built-api",
+      "compatibility": "alpha"
+    },
+    "native-abi-v2": {
+      "language": "c",
+      "declaration": "Native/native.h",
+      "guide": "Native/compatibility.md",
+      "availability": "native-module",
+      "compatibility": "stable"
     }
   }
 }
