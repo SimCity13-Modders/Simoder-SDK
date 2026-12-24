@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "abiMajor": 2,
+  "currentAbiMinor": 1,
+  "baselineContractSha256": "00c98e36f669c6c4f16f7ffd9073130ae9798543b3d0759d7c1937f443e6e236",
+  "supportedMajors": [2],
+  "contracts": [
+    {
+      "sdkVersion": "0.4.0",
+      "abiMajor": 2,
+      "abiMinor": 0,
+      "contractSha256": "00c98e36f669c6c4f16f7ffd9073130ae9798543b3d0759d7c1937f443e6e236",
+      "baseline": true,
+      "status": "supported"
+    },
+    {
+      "sdkVersion": "0.4.0",
+      "abiMajor": 2,
+      "abiMinor": 1,
+      "contractSha256": "00c98e36f669c6c4f16f7ffd9073130ae9798543b3d0759d7c1937f443e6e236",
+      "baseline": true,
+      "status": "supported"
+    }
+  ],
+  "policy": {
+    "baselineFrozen": true,
+    "additiveMinorOnly": true,
+    "hashIsSecurityBoundary": false,
+    "unknownHashBehavior": "warn-and-continue-after-major-minor-check",
+    "unknownMajorBehavior": "reject-with-version",
+    "deprecationWindowMajors": 2
+  }
+}

@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 
-//! Canonical Beta API/ABI contracts matrix model and validator (`Simoder-SDK#1`).
+//! Canonical Alpha 0.4 API/ABI contracts matrix model and validator.
 
 use std::collections::BTreeSet;
 use std::fs;
@@ -19,15 +19,20 @@ pub enum SdkVerifyError {
     #[error("SDK manifest integrity error: {0}")]
     ManifestDrift(String),
     /// Public SDK declaration diverged from the actual `Simoder-Base` implementation.
-    #[error("SDK conformance mismatch in contract '{contract}': missing={missing:?}, surplus={surplus:?}")]
+    #[error(
+        "SDK conformance mismatch in contract '{contract}': missing={missing:?}, surplus={surplus:?}"
+    )]
     ConformanceMismatch {
-        /// Contract profile identifier (`base-luau-alpha-v1`, etc.).
+        /// Contract profile identifier (`simoder-luau-v1`, `api-luau-alpha-v1`, etc.).
         contract: String,
         /// Items exported by the implementation but missing from SDK declarations.
         missing: Vec<String>,
         /// Items declared as supported in the SDK but absent from the implementation.
         surplus: Vec<String>,
     },
+    /// A pinned upstream version or source projection did not match the checked-out source.
+    #[error("SDK upstream pin mismatch: {0}")]
+    PinMismatch(String),
     /// Filesystem I/O failure.
     #[error("I/O error: {0}")]
     Io(String),
@@ -51,7 +56,7 @@ pub struct ContractEntry {
     pub id: String,
     /// Domain family (`luau`, `base-luau`, `native-abi`, `js-ts`).
     pub domain: String,
-    /// Profile identifier (`simoder-luau-v1`, `base-luau-alpha-v1`, `native-abi-v2`, `js-ts-beta-v1`).
+    /// Profile identifier (`simoder-luau-v1`, `api-luau-alpha-v1`, `native-abi-v2`, `js-ts-beta-v1`).
     pub profile: String,
     /// Semantic version of the contract item.
     pub version: String,
@@ -67,10 +72,14 @@ pub struct ContractEntry {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PinnedSimoderSource {
-    /// Repository slug (`SimCity13-Modders/Simoder`).
+    /// Public repository slug (`SimCity13-Modders/Simoder`).
     pub repository: String,
-    /// Branch or commit reference.
+    /// Human-readable branch the pinned revision was verified on.
     pub branch: String,
+    /// Exact 40-hex commit SHA verified for this SDK revision.
+    pub revision: String,
+    /// Simoder `[workspace.package]` version at the pinned revision (`0.4.0`).
+    pub version: String,
     /// Exact 64-hex SHA-256 digest of the native ABI v2 bundle.
     #[serde(rename = "nativeContractSha256")]
     pub native_contract_sha256: String,
@@ -80,9 +89,13 @@ pub struct PinnedSimoderSource {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PinnedBaseSource {
-    /// Repository slug (`SimCity13-Modders/Simoder-Base`).
+    /// Public repository slug (`SimCity13-Modders/Simoder-Base`).
     pub repository: String,
-    /// Base version (`0.2.0-alpha`).
+    /// Human-readable branch the pinned revision was verified on.
+    pub branch: String,
+    /// Exact 40-hex commit SHA verified for this SDK revision.
+    pub revision: String,
+    /// Base `mod.toml` metadata version at the pinned revision.
     pub version: String,
     /// Required catalogue contract integer (`2`).
     #[serde(rename = "catalogueContract")]
@@ -107,7 +120,7 @@ pub struct ContractsMatrix {
     /// Schema version (`1`).
     #[serde(rename = "schemaVersion")]
     pub schema_version: u32,
-    /// SDK version (`0.2.0`).
+    /// SDK version (`0.4.0`).
     #[serde(rename = "sdkVersion")]
     pub sdk_version: String,
     /// Pinned upstream source metadata.
@@ -118,15 +131,48 @@ pub struct ContractsMatrix {
 }
 
 /// Load and validate `contracts-matrix.json` from the `Simoder-SDK` root.
-pub fn load_and_validate_contracts_matrix(sdk_root: &Path) -> Result<ContractsMatrix, SdkVerifyError> {
+pub fn load_and_validate_contracts_matrix(
+    sdk_root: &Path,
+) -> Result<ContractsMatrix, SdkVerifyError> {
     let raw = fs::read_to_string(sdk_root.join("contracts-matrix.json"))
         .map_err(|e| SdkVerifyError::Io(e.to_string()))?;
     let matrix: ContractsMatrix =
         serde_json::from_str(&raw).map_err(|e| SdkVerifyError::MatrixInvalid(e.to_string()))?;
 
-    if matrix.schema_version != 1 || matrix.sdk_version != "0.2.0" {
+    if matrix.schema_version != 1 || matrix.sdk_version != "0.4.0" {
         return Err(SdkVerifyError::MatrixInvalid(
             "unexpected schemaVersion or sdkVersion".to_string(),
+        ));
+    }
+    let simoder = &matrix.pinned_sources.simoder;
+    if simoder.repository != "SimCity13-Modders/Simoder" {
+        return Err(SdkVerifyError::MatrixInvalid(format!(
+            "unexpected Simoder repository slug: {}",
+            simoder.repository
+        )));
+    }
+    if simoder.branch.trim().is_empty()
+        || !is_lower_hex(&simoder.revision, 40)
+        || simoder.version != "0.4.0"
+        || !is_lower_hex(&simoder.native_contract_sha256, 64)
+    {
+        return Err(SdkVerifyError::MatrixInvalid(
+            "invalid pinned Simoder branch, revision, version or nativeContractSha256".to_string(),
+        ));
+    }
+    let base = &matrix.pinned_sources.simoder_base;
+    if base.repository != "SimCity13-Modders/Simoder-Base" {
+        return Err(SdkVerifyError::MatrixInvalid(format!(
+            "unexpected Simoder-Base repository slug: {}",
+            base.repository
+        )));
+    }
+    if base.branch.trim().is_empty()
+        || !is_lower_hex(&base.revision, 40)
+        || base.version.trim().is_empty()
+    {
+        return Err(SdkVerifyError::MatrixInvalid(
+            "invalid pinned Simoder-Base branch, revision or version".to_string(),
         ));
     }
     if matrix.pinned_sources.simoder_base.catalogue_contract != 2 {
@@ -176,4 +222,12 @@ pub fn load_and_validate_contracts_matrix(sdk_root: &Path) -> Result<ContractsMa
     }
 
     Ok(matrix)
+}
+
+/// Return true when `value` is exactly `len` lowercase ASCII hexadecimal digits.
+fn is_lower_hex(value: &str, len: usize) -> bool {
+    value.len() == len
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }

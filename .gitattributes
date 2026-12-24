@@ -3,9 +3,14 @@
 /Luau/README.md -text
 /TypeScript/simoder.d.ts -text
 /LICENSE -text
+/CONTRACTS.md -text
+/README.md -text
+/contracts-matrix.json -text
+/crates/simoder-abi/** -text
+/crates/simoder-sdk-verifier/** -text
 /sdk-manifest.json -text
 /Native/** -text
-/Luau/base.d.luau -text
+/tests/native-compat/fixtures/**/*.dll binary
+/Luau/api.d.luau -text
 /Luau/BASE_API.md -text
-/TypeScript/base.d.ts -text
-/contracts-matrix.json -text
+/crates/simoder-abi/** -text

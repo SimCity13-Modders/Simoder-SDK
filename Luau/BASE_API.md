@@ -1,97 +1,149 @@
-# Base Luau profile
+# Simoder Base-hosted Luau API (`api`)
 
-SDK **0.2.0**, profile **base-luau-alpha-v1**, describes the current native-bound
-Base presentation. This is an alpha contract, not a public Beta compatibility
-promise. Add `base.d.luau` to editor definition files alongside the legacy
-`simoder.d.luau`. Do not require either declaration at runtime.
-
-`base` exists only when the native host binds the verified Base factory to that
-mod VM. A legacy/unavailable host may expose no `base`; check it before use.
-Preparation can expose the facade while operations return `nil, "NotReady"`.
-Every function uses **dot calls**, including task and subscription functions.
-Tables are frozen and copied values are opaque, immutable native userdata owned
-by the original VM. Editor shapes do not enforce runtime ownership or grant access.
+SDK **0.4.0**, profile **api-luau-alpha-v1**, describes the frozen `api` table that the
+Simoder Alpha 0.4 host passes to a Base-hosted Luau mod's `onEnable(api)`. The SDK
+declarations live in [`api.d.luau`](api.d.luau) (load it with
+[`simoder.d.luau`](simoder.d.luau) for shared PROP, symbol, settings and engine-event
+types). These declarations are editor types, not an executable module or a permission
+issuer.
 
 ```luau
-local api = base
-if api == nil then return {} end
-return {onEnable = function()
-    local snapshot, reason = api.snapshot()
-    if snapshot == nil then print(reason); return end
-    print(snapshot.generation) -- exact decimal string
-end}
+local M = {}
+
+function M.onEnable(api)
+    if api.settings.version ~= 1 then
+        return
+    end
+    local values, err = api.settings.get()
+    if values == nil then
+        print('settings unavailable: ' .. tostring(err))
+        return
+    end
+    print(values.volume)
+end
+
+return M
 ```
 
-## Values, permissions, tasks and delivery
+## Ownership
 
-`permissions.query(name)` returns a frozen `BasePermissionView` (`available`,
-`selected`, `granted`, `effective`, `restricted` booleans) for the closed
-capability set (`game.read`, `game.write`, `runtime.observe`, `runtime.mutate`,
-`filesystem.read`, `filesystem.write`), or `nil, "UnsupportedCapability"` (or
-another sanitized denial code such as `"Revoked"` or `"Expired"`). During
-restricted mode (`onEnable` / preparation), `effective` is always `false`. The
-returned view is informational only and never acts as a reusable authorization token.
+The host builds every table on `api`; only the JSON data and behavior differ by owner.
 
-`values.validate(wire, schema)` returns a native copied value or `nil, code`.
-Use the canonical tagged envelope and reviewed exact schema; integers/references
-do not silently become floating point or rebind to a new context.
-`values.wire(value)` returns its canonical wire; forged or foreign values throw
-`Invalid owner value`. Serialization is not authorization.
+| `api` member | Owner of behavior | Declaration |
+| --- | --- | --- |
+| `api.assets` | Simoder host (immutable generation asset snapshot) | `api-luau-alpha-v1` |
+| `api.ui`, `api.windows`, `api.interfaces`, `api.devTools`, `api.i18n` | Simoder-Base services exposed by the host | `api-luau-alpha-v1` |
+| `api.keybinds`, `api.uiActions`, `api.engine`, `api.hooks`, `api.time`, `api.renderer`, `api.settings`, `api.props`, `api.symbols` | Simoder host | `api-luau-alpha-v1` |
 
-`request(method, value)` returns a frozen task or `nil, code`. Acceptance is
-queueing, not completion. The production catalog may be empty; this profile
-declares no callable `fixture.echo`, navigation manager or public descriptor issuer.
-Task `poll()` returns an outcome or `nil, code`; outcome state is queued, running,
-succeeded, failed, cancelled or indeterminate. `committed` is independent of
-terminal state, `result` is optional opaque userdata, and `error` is a status code.
-`cancel()` returns a status string; after commitment it returns Busy, without rollback.
+The legacy `base` facade (`permissions`, `values`, `request`, `run`, `snapshot`,
+`subscribe`, `descriptors`) is not installed as a mod-facing global by the Alpha 0.4
+host and is no longer declared by this SDK. JavaScript/TypeScript mods use the
+standalone `simoder` global declared in [`TypeScript/simoder.d.ts`](../TypeScript/simoder.d.ts);
+they receive only the standalone `api.renderer`/`api.uiActions` parity tables and `simoder.*`, not the Base-hosted `api` or `base`. Base-hosted mod scripts are Luau-only in Alpha 0.4;
+TSX/JSX UI runtime types belong to Simoder-Base's `ui/jsx-runtime.d.ts`.
 
-`onCompleted(callback)` and `onFailed(callback)` return admission `true` or
-`nil, code`, not registration/unsubscribe handles. Delivery occurs on a later
-original-owner lane turn, at most once: completion receives succeeded outcomes;
-failure receives nonsuccess outcomes or `nil, code` on access denial. Permissions,
-context and original generation are checked again when accessing/delivering results.
+## Lifecycle and identity
 
-`run(callback)` likewise returns admission `true` or `nil, code`, not a cancellable
-coroutine object. `task.await()` yields only inside a host-registered `base.run`
-coroutine; ordinary `coroutine.create` does not qualify. A stopped/replaced
-generation does not transfer old continuations to its successor.
+`onEnable(api)` runs once per mod enable and once per Base Lua generation after a Base
+reload. `onTick(deltaSeconds)` receives wall-clock seconds since that host's previous
+mod tick, and `onDisable()` runs before the mod's capabilities are revoked. Every table
+is frozen and bound to the owning mod generation; a retained table from a replaced or
+disabled generation fails with a stale/inactive error instead of acting for the new
+generation. Hot-reload candidates stage mutations and publish atomically.
 
-## Lifecycle and discovery
+## Error conventions
 
-`snapshot()` returns a frozen observation, not a permission lease. baseEpoch,
-baseGeneration, generation, runtimeEpoch, revision, sequence, monotonicNs and
-every context slot/generation/epoch are exact **decimal strings**. `ready` and
-`singlePlayerKnown` are booleans; there is no declared singlePlayer field.
-Contexts are runtime, region, city and entity.
+- Host tables built on the `__simoder_base` result convention (`api.renderer`,
+  `api.settings`, `api.props`) return `value, nil` on success and `nil, reason` on
+  failure. `api.props.get`/`inspect` return `nil, nil` when no observation or resource
+  exists.
+- Base service-backed tables (`ui`, `windows`, `interfaces`, `devTools`, `i18n`) return
+  their value directly and raise named Luau errors on invalid use or retired
+  generation.
+- `api.keybinds`, `api.uiActions`, `api.engine`, `api.hooks`, `api.time`, `api.symbols` and
+  `api.assets` return values directly; invalid arguments, stale owners, unknown targets
+  or malformed symbol IDs raise errors. `api.symbols` returns `nil` for a valid but
+  unmapped symbol/TGI/property ID. `api.engine.getRegionEnvironment` returns `nil` when
+  no profile exists; `api.assets` returns `nil` for a missing path.
 
-`subscribe(callback)` returns a frozen unsubscribe handle or `nil, code`, with
-an atomic initial snapshot followed by ordered changes. Callback access denial
-may supply `nil, code`. A faulted subscription reports `nil, "MailboxOverflow"`
-when its bounded ordered-delivery mailbox overflows; it is not a successful
-snapshot or permission decision. `unsubscribe()` returns Ok, Busy while executing, or Stale;
-it is not boolean completion. Native bounded admission/overflow may reject work.
-`descriptors()` returns frozen metadata, possibly an empty sequence, or `nil, code`.
-Metadata has id, kind=task, inputSchema, lane, context, capability, postcondition,
-and bounded numeric maxResultBytes. Discovery never grants authority.
+## Table summaries
 
-## Failures and verification limits
+### Base service-backed tables
 
-Status strings are Ok, Denied, Stale, NotReady, Busy, Conflict, Cancelled,
-Indeterminate, BufferSmall, Invalid and selected presentation admission
-ResourceLimit and subscription-delivery MailboxOverflow. Not every function emits every code. Successful single-value
-returns have an absent second return; editor optional pairs intentionally permit
-the runtime multi-return paths without inventing a dependent type system.
-Invalid callback throws BASE_CALLBACK_INVALID; admission exhaustion may throw
-ResourceLimit. Await outside a registered/yieldable boundary throws. Exceptions
-are separate from nil/code results; the declarations do not turn exceptions into values.
+- **`api.ui`** (`version` not exposed): `kit` (Simoder-Base UiKit node constructors),
+  `register(descriptor, handler?) -> revision, fullId`, `update(patchId, node, priority?) -> revision`,
+  `remove(patchId) -> boolean`, `observeViews() -> { phase, activeViews, locale }`,
+  `listConflicts() -> { { view, slot, target, winnerPatchId, loserPatchId } }`, and
+  `listGameLayouts() -> table`. Patch `op` values are `append`, `prepend`,
+  `insert_before`, `insert_after`, `replace_slot`, `replace`, `remove` and
+  `modify_props`.
+- **`api.windows`**: `session(spec, handler?) -> { show, close, toggle, restore }`,
+  `supportsFrame`, `open(spec, handler?) -> windowId`, `close(id) -> boolean`,
+  `invokeDevUi(id, modId, command) -> status`, `isOpen(id)`, and
+  `wasOpenBeforeReload(id)`.
+- **`api.interfaces`**: `export(methods)`, `isAvailable(targetModId)`,
+  `isInstalled(targetModId)`, `isEnabled(targetModId)`, `get(targetModId) -> proxy|nil`,
+  `whenAvailable(targetModId, callback)`, and `onModRevoked(callback)` (callback receives
+  the revoked `modId`). Exported methods receive a trailing caller-info table.
+- **`api.devTools`**: `register(spec, onActivate?) -> fullId` and
+  `unregister(id) -> boolean`.
+- **`api.i18n`**: `t(key, params?) -> string`, `locale() -> string`, and
+  `onLocaleChanged(callback) -> unsubscribe`. `params` interpolates `{name}` placeholders
+  with resolved localization text.
 
-Declaration parsing validates grammar, not full static analysis/editor inference.
-Actual API compatibility requires canonical-file execution against the verified
-Base factory/native endpoint in isolated host tests, including permission/context
-denial, copied-value ownership and continuation cleanup. No game qualification is
-implied by package tests. Full analyzer evidence must be labelled separately.
+### Host-built tables
 
-This package installs no compiler, runtime, downloader, Node.js or JavaScript
-engine. Existing TypeScript declarations describe the legacy TypeScriptToLua
-pipeline; they do not promise Base TypeScript/JavaScript support.
+- **`api.assets`**: `image(path) -> PNG data URL or nil`; `toon(path) -> parsed table or nil`.
+  Paths are relative to the mod root (`ui/images/*.png`, `data/*.toon`, `locs/*.toon`).
+- **`api.keybinds`**: `register({ id, title, description?, context?, defaultKey? }, handler?)`
+  returns the canonical `<modId>.<actionId>` identifier; the handler receives no arguments.
+- **Standalone parity**: standalone Luau and JS/TS VMs also receive frozen `api.renderer` and `api.uiActions` tables (plus `simoder.renderer`/`simoder.uiActions` aliases); the remaining `api.*` tables are Base-hosted only.
+- **`api.uiActions`**: `version = 1`; `set(actionId, enabled)` (owner-bound, hot-reload staged, allowlisted id) and `get(actionId) -> boolean`. Base consumes the requested UI action (for example `intro.skip`) and owns the presentation/behavior.
+- **`api.engine`**: `version = 1`; `events()`, `subscribe(id, callback) -> token`,
+  `unsubscribe(token) -> boolean`, plus region-environment controls
+  `registerRegionEnvironment(environmentId, sideMeters, ecoSide, f0Side, physicsFace, controlRtSide)`,
+  `activateRegionEnvironment(environmentId)`, `clearRegionEnvironment()` and
+  `getRegionEnvironment(environmentId?)`.
+- **`api.hooks`**: `version = 2`; `install(spec)`, `pre/post/override(target, ...)`,
+  SuperBLT aliases `PreHook`/`PostHook`/`OverrideFunction`/`GetReturn`/`GetFunction`/
+  `GetArg`/`SetArg`/`Next`/`Block`, `remove(id)`, `list(target?)`, `inspect(target)`,
+  `targets()`, `describe(target)`, `isReady(targetOrSeam)`, data-slot `read/write/ensure`,
+  and callback-frame helpers `getReturn/setReturn/getArg/setArg/block/next/getFunction`.
+  Records are frozen tables `{ id, seam, target, kind, key, priority, order, owner,
+  generation, origin, state, active }`.
+- **`api.time`**: `version = 1`; `unixSeconds()` and `monotonicSeconds()`.
+- **`api.renderer`**: `version = 1`; `status()`, `packs()`, `programs({ offset?, limit? }?)`,
+  `inspect(packId)`, `errors()`, `select(packId?)`, `reload()` and `refresh()`. Requires
+  the manifest capability `renderer.shader`; mutations are owner-bound. All methods
+  return `(value, nil)` or `(nil, reason)`.
+- **`api.settings`**: `version = 1`; `get()`, `set(values)`, `patch(values)` and `reset()`.
+  Strictly own-mod persisted settings (`<installation>/simoder/mod-settings/<modId>/settings.toon`);
+  no `modId` argument and no cross-mod API. `get`/`patch` return the settings object,
+  `set`/`reset` return a boolean, each paired with `nil` or a reason. The store enforces a
+  64 KiB document, depth 16 and 256 keys.
+- **`api.props`**: `version = 1`; `capabilities()` returns `{ read, write, scope = { definition = true, instance = true } }`;
+  `get(resource, property, opts?)`, `inspect(resource)`, `instances()`, `set`,
+  `clear`, `apply(batch)`, the eleven typed `get*` helpers and eleven typed `set*` helpers,
+  plus `clearFloat`. Definition and per-instance scopes share the authoritative host PROP
+  codec; `opts` accepts `{ scope, instance?, buildingRef?, live? }`.
+- **`api.symbols`**: canonical symbol dictionary v2 with `version`, `resolve(name)`,
+  `describeTgi(tgi)`, `describeProperty(id)`, `list(category?)` and frozen nested constant
+  namespaces (`buildings`, `resources`, `props`, `deposits`, `types`, `schema4`). The
+  declaration block in `simoder.d.luau` is generated from `simoder_formats::symbol_dictionary`.
+
+## Verification and limits
+
+Declaration parsing validates grammar and shape, not static analysis or editor inference.
+`simoder-sdk-verifier` checks manifest integrity, the formal contract matrix, the Base
+`mod.toml` version pin against the matrix when `SIMODER_BASE_ROOT` is set, and the host
+API member declarations against the pinned Simoder source when `SIMODER_ROOT` is set. It
+does not execute the host API builder or Base services; runtime/game qualification remains
+a separate check, and no game qualification is implied by package tests.
+
+## Pinned baseline
+
+- SDK `0.4.0` (`Cargo.toml` and `sdk-manifest.json`).
+- Simoder `0.4.0` at commit `1e89185c3338c9cc0c748e4a7085242506fe890a` (`alpha-v0.4.0`),
+  where every build publishes semantic table v7 and the automation host is unconditional.
+- Simoder-Base `alpha-v0.4.0` at commit `fe4c1bd4e522c960b9594009e7d5c7eb2c454ef8`, whose
+  `mod.toml` reports version `0.4.0`.
